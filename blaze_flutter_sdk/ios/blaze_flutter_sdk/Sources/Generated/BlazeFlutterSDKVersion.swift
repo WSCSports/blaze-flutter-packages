@@ -5,5 +5,5 @@
 import Foundation
 
 internal struct BlazeFlutterSDKVersion {
-    static let version = "1.21.2"
+    static let version = "2.0.1"
 }
