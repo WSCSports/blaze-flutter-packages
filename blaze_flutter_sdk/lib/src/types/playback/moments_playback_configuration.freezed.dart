@@ -419,16 +419,15 @@ BlazeMomentsPlaybackConfiguration _$BlazeMomentsPlaybackConfigurationFromJson(
 
 /// @nodoc
 mixin _$BlazeMomentsPlaybackConfiguration {
-  /// The loop behavior applied to the moments player. When omitted, the
-  /// current default's loop behavior is kept.
+  /// The loop behavior applied to the moments player.
   BlazeMomentsLoopBehavior? get loopBehavior =>
       throw _privateConstructorUsedError;
 
   /// Delay in milliseconds before the buffering spinner is shown while
   /// content is loading.
   ///
-  /// Negative values are clamped to `0` natively. When omitted, the current
-  /// default's value is kept (`1000`ms unless the default was changed).
+  /// Negative values are clamped to `0` natively. When omitted, the native
+  /// default of `1000`ms applies.
   int? get bufferingSpinnerDelayMs => throw _privateConstructorUsedError;
 
   @optionalTypeArgs
@@ -577,16 +576,15 @@ class _$BlazeMomentsPlaybackConfigurationImpl
           Map<String, dynamic> json) =>
       _$$BlazeMomentsPlaybackConfigurationImplFromJson(json);
 
-  /// The loop behavior applied to the moments player. When omitted, the
-  /// current default's loop behavior is kept.
+  /// The loop behavior applied to the moments player.
   @override
   final BlazeMomentsLoopBehavior? loopBehavior;
 
   /// Delay in milliseconds before the buffering spinner is shown while
   /// content is loading.
   ///
-  /// Negative values are clamped to `0` natively. When omitted, the current
-  /// default's value is kept (`1000`ms unless the default was changed).
+  /// Negative values are clamped to `0` natively. When omitted, the native
+  /// default of `1000`ms applies.
   @override
   final int? bufferingSpinnerDelayMs;
 
@@ -669,16 +667,15 @@ abstract class _BlazeMomentsPlaybackConfiguration
           Map<String, dynamic> json) =
       _$BlazeMomentsPlaybackConfigurationImpl.fromJson;
 
-  /// The loop behavior applied to the moments player. When omitted, the
-  /// current default's loop behavior is kept.
+  /// The loop behavior applied to the moments player.
   @override
   BlazeMomentsLoopBehavior? get loopBehavior;
 
   /// Delay in milliseconds before the buffering spinner is shown while
   /// content is loading.
   ///
-  /// Negative values are clamped to `0` natively. When omitted, the current
-  /// default's value is kept (`1000`ms unless the default was changed).
+  /// Negative values are clamped to `0` natively. When omitted, the native
+  /// default of `1000`ms applies.
   @override
   int? get bufferingSpinnerDelayMs;
 

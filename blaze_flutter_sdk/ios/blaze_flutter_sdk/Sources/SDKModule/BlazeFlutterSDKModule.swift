@@ -53,7 +53,6 @@ class BlazeFlutterSDKModule {
         static let canHandlePushNotification = "canHandlePushNotification"
         static let handleNotificationPayload = "handleNotificationPayload"
         static let setExternalUserId = "setExternalUserId"
-        static let logout = "logout"
         static let setExternalUserToken = "setExternalUserToken"
         static let handleUniversalLink = "handleUniversalLink"
         static let isInitialized = "isInitialized"
@@ -197,8 +196,6 @@ class BlazeFlutterSDKModule {
             handleNotificationPayload(call: call, result: result)
         case MethodNameConstants.setExternalUserId:
             setExternalUserId(call: call, result: result)
-        case MethodNameConstants.logout:
-            logout(result: result)
         case MethodNameConstants.setExternalUserToken:
             setExternalUserToken(call: call, result: result)
         case MethodNameConstants.handleUniversalLink:
@@ -224,8 +221,6 @@ class BlazeFlutterSDKModule {
 
         // Extract optional parameters
         let externalUserId = call.safeGetArg("externalUserId", String.self)
-        // Absent unless the app set it: the native default then applies.
-        let restoreExternalUserId = call.safeGetArg("restoreExternalUserId", Bool.self)
         let cachingSize = call.safeGetArg("cachingSize", Int.self)
         let cachingLevelString = call.safeGetArg("cachingLevel", String.self)
         let geoLocation = call.safeGetArg("geoLocation", String.self)
@@ -245,32 +240,17 @@ class BlazeFlutterSDKModule {
         let forceLayoutDirection =
             call.safeGetArg("forceLayoutDirection", String.self)?.asBlazeLayoutDirection
 
-        let onInitResult: BlazeResultBlock = { blazeResult in
+        Blaze.shared.initialize(
+            apiKey: apiKey,
+            externalUserId: externalUserId,
+            cachingSize: cachingSize,
+            prefetchingPolicy: cachingLevel,
+            geo: geoLocation,
+            forceLayoutDirection: forceLayoutDirection,
+            delegate: globalDelegate,
+            externalUserToken: externalUserToken
+        ) { blazeResult in
             blazeResult.handleResult(result)
-        }
-        if let restoreExternalUserId {
-            Blaze.shared.initialize(
-                apiKey: apiKey,
-                externalUserId: externalUserId,
-                restoreExternalUserId: restoreExternalUserId,
-                cachingSize: cachingSize,
-                prefetchingPolicy: cachingLevel,
-                geo: geoLocation,
-                forceLayoutDirection: forceLayoutDirection,
-                delegate: globalDelegate,
-                externalUserToken: externalUserToken,
-                resultBlock: onInitResult)
-        } else {
-            Blaze.shared.initialize(
-                apiKey: apiKey,
-                externalUserId: externalUserId,
-                cachingSize: cachingSize,
-                prefetchingPolicy: cachingLevel,
-                geo: geoLocation,
-                forceLayoutDirection: forceLayoutDirection,
-                delegate: globalDelegate,
-                externalUserToken: externalUserToken,
-                resultBlock: onInitResult)
         }
 
         Blaze.shared.playerEntryPointDelegate = playerEntryPointDelegate
@@ -299,22 +279,19 @@ class BlazeFlutterSDKModule {
         // Set default player styles if provided
         let defaultStoryPlayerStyleMap = call.safeGetArg(
             "defaultStoryPlayerStyle", [String: AnyHashable].self)
-        if let storyPlayerStyle = defaultStoryPlayerStyleMap.extractPlayerStoryStyle(
-            startingFrom: .base()) {
+        if let storyPlayerStyle = defaultStoryPlayerStyleMap.extractPlayerStoryStyle() {
             Blaze.shared.setDefaultStoryPlayerStyle(storyPlayerStyle)
         }
 
         let defaultMomentsPlayerStyleMap = call.safeGetArg(
             "defaultMomentsPlayerStyle", [String: AnyHashable].self)
-        if let momentsPlayerStyle = defaultMomentsPlayerStyleMap.extractPlayerMomentsStyle(
-            startingFrom: .base()) {
+        if let momentsPlayerStyle = defaultMomentsPlayerStyleMap.extractPlayerMomentsStyle() {
             Blaze.shared.setDefaultMomentsPlayerStyle(momentsPlayerStyle)
         }
 
         let defaultVideosPlayerStyleMap = call.safeGetArg(
             "defaultVideosPlayerStyle", [String: AnyHashable].self)
-        if let videosPlayerStyle = defaultVideosPlayerStyleMap.extractPlayerVideosStyle(
-            startingFrom: .base()) {
+        if let videosPlayerStyle = defaultVideosPlayerStyleMap.extractPlayerVideosStyle() {
             Blaze.shared.setDefaultVideosPlayerStyle(videosPlayerStyle)
         }
     }
@@ -1093,22 +1070,9 @@ class BlazeFlutterSDKModule {
     }
 
     private func setExternalUserId(call: FlutterMethodCall, result: @escaping FlutterResult) {
-        guard let userId = call.safeGetArg("externalUserId", String.self) else {
-            handleError(
-                result,
-                errCode: "setExternalUserId",
-                errMessage: "No externalUserId param found")
-            return
-        }
+        let userId = call.safeGetArg("externalUserId", String.self)
 
-        // Any string goes to native, which rejects a blank id.
         Blaze.shared.setExternalUserId(userId) { blazeResult in
-            blazeResult.handleResult(result)
-        }
-    }
-
-    private func logout(result: @escaping FlutterResult) {
-        Blaze.shared.logout { blazeResult in
             blazeResult.handleResult(result)
         }
     }

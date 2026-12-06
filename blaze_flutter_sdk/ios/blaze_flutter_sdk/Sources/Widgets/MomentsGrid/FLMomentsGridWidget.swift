@@ -13,7 +13,7 @@ class FLMomentsGridWidget: BlazeWidgetBase {
     /// When the `tabsConfiguration` creation param is provided, uses the dedicated tabs
     /// initializer so tapping an item launches the fullscreen Moments tabs player; otherwise falls
     /// back to the standard widget.
-    override func createWidget(widgetIdentifier: String, layout: BlazeWidgetLayout) -> BlazeWidgetView {
+    override func createWidget() -> BlazeWidgetView {
         let widget: BlazeMomentsWidgetGridView
 
         if let tabsConfig = tabsConfigurationMap.extractMomentsWidgetTabsConfiguration(
@@ -24,12 +24,11 @@ class FLMomentsGridWidget: BlazeWidgetBase {
             // the native widget's own copy is `internal` and unreadable from here.
             momentsTabsContainer = tabsConfig
             widget = BlazeMomentsWidgetGridView(
-                widgetIdentifier: widgetIdentifier,
-                layout: layout,
+                layout: parseLayout(from: presetWidgetLayout),
                 tabsContainer: tabsConfig
             )
         } else {
-            widget = BlazeMomentsWidgetGridView(widgetIdentifier: widgetIdentifier, layout: layout)
+            widget = BlazeMomentsWidgetGridView()
         }
 
         // Extract and set player style if provided

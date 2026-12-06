@@ -10,8 +10,8 @@ import BlazeSDK
 
 class FLVideosRowWidget: BlazeWidgetBase {
     
-    override func createWidget(widgetIdentifier: String, layout: BlazeWidgetLayout) -> BlazeWidgetView {
-        let widget = BlazeVideosWidgetRowView(widgetIdentifier: widgetIdentifier, layout: layout)
+    override func createWidget() -> BlazeWidgetView {
+        let widget = BlazeVideosWidgetRowView()
         
         // Extract and set player style if provided
         if let playerStyle = playerStyleMap.extractPlayerVideosStyle() {

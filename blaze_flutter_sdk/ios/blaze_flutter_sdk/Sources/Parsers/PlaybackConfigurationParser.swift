@@ -30,11 +30,11 @@ extension [String: AnyHashable]? {
     }
 
     /// Builds a `BlazeMomentsPlaybackConfiguration` from a Flutter-provided map, starting from the
-    /// current SDK default and overriding only the keys that are present.
+    /// SDK base configuration and overriding only the keys that are present (mirroring the RN bridge).
     func extractMomentsPlaybackConfiguration() -> BlazeMomentsPlaybackConfiguration? {
         guard let dict = self else { return nil }
 
-        var config = Blaze.shared.getDefaultMomentsPlaybackConfiguration()
+        var config = BlazeMomentsPlaybackConfiguration.base()
 
         if let loopBehaviorDict = dict["loopBehavior"] as? [String: AnyHashable],
            let type = loopBehaviorDict["type"] as? String {
@@ -57,18 +57,18 @@ extension [String: AnyHashable]? {
     }
 
     /// Builds a `BlazeStoriesPlaybackConfiguration` from a Flutter-provided map, starting from the
-    /// current SDK default and overriding only the keys that are present.
+    /// SDK base configuration and overriding only the keys that are present (mirroring the RN bridge).
     func extractStoriesPlaybackConfiguration() -> BlazeStoriesPlaybackConfiguration? {
         guard let dict = self else { return nil }
 
-        var config = Blaze.shared.getDefaultStoriesPlaybackConfiguration()
+        var config = BlazeStoriesPlaybackConfiguration.base()
 
         if let delaySeconds = dict.bufferingSpinnerDelaySecondsFromMs() {
             config.bufferingSpinnerDelay = delaySeconds
         }
 
         // Override only the ads keys Flutter actually supplied, so omissions
-        // keep the current default's values.
+        // fall through to the native `.base()` defaults.
         if let adsDict = dict["ads"] as? [String: AnyHashable],
             let enablePreroll = adsDict["enablePreroll"] as? Bool
         {

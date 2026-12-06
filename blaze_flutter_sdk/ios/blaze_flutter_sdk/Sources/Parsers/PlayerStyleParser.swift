@@ -14,45 +14,34 @@ import Foundation
 
 extension [String: AnyHashable]? {
 
-    // Each function merges the Dart-supplied style onto `startingStyle`. The default is the
-    // app's default style (set through `initSDK`), so a per-call, per-widget or tabs style only
-    // overrides the fields it sets. `initSDK` passes the native `.base()` preset, so a second
-    // init does not stack on the previous default.
-
-    func extractPlayerStoryStyle(
-        startingFrom startingStyle: BlazeStoryPlayerStyle = Blaze.shared.getDefaultStoryPlayerStyle()
-    ) -> BlazeStoryPlayerStyle? {
+    func extractPlayerStoryStyle() -> BlazeStoryPlayerStyle? {
         guard let self = self,
             let customization = self.toReactStoryPlayerStyle
         else {
             return nil
         }
 
-        return startingStyle.mergedWith(customization)
+        return BlazeStoryPlayerStyle.base().mergedWith(customization)
     }
 
-    func extractPlayerMomentsStyle(
-        startingFrom startingStyle: BlazeMomentsPlayerStyle = Blaze.shared.getDefaultMomentsPlayerStyle()
-    ) -> BlazeMomentsPlayerStyle? {
+    func extractPlayerMomentsStyle() -> BlazeMomentsPlayerStyle? {
         guard let self = self,
             let customization = self.toReactMomentsPlayerStyle
         else {
             return nil
         }
 
-        return startingStyle.mergedWith(customization)
+        return BlazeMomentsPlayerStyle.base().mergedWith(customization)
     }
 
-    func extractPlayerVideosStyle(
-        startingFrom startingStyle: BlazeVideosPlayerStyle = Blaze.shared.getDefaultVideosPlayerStyle()
-    ) -> BlazeVideosPlayerStyle? {
+    func extractPlayerVideosStyle() -> BlazeVideosPlayerStyle? {
         guard let self = self,
             let customization = self.toReactVideosPlayerStyle
         else {
             return nil
         }
 
-        return startingStyle.mergedWith(customization)
+        return BlazeVideosPlayerStyle.base().mergedWith(customization)
     }
 }
 

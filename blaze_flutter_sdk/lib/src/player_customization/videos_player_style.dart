@@ -122,9 +122,7 @@ class BlazeVideosPlayerCtaStyle with _$BlazeVideosPlayerCtaStyle {
 class BlazeVideosPlayerCtaIconStyle with _$BlazeVideosPlayerCtaIconStyle {
   const factory BlazeVideosPlayerCtaIconStyle({
     BlazeImage? iconImage,
-
-    /// Android only. No effect on iOS. The position of the icon inside the CTA.
-    required BlazeVideosPlayerCTAIconPositioning iconPositioning,
+    BlazeVideosPlayerCTAIconPositioning? iconPositioning,
     String? iconTint,
   }) = _BlazeVideosPlayerCtaIconStyle;
 
